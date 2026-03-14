@@ -3,27 +3,1003 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>立志 - コンテンツ資産化の設計図</title>
+  <title>40代からの資産形成・副業戦略 | MoneyShift</title>
+  <meta name="description" content="40代会社員のための資産形成・副業戦略。老後2000万円問題、収入の停滞…。今こそ動くべき理由と、正しい一歩を無料でご案内。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Hiragino Sans', sans-serif; line-height: 1.8; color: #333; }
-    .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; }
-    h1 { font-size: 1.5rem; margin-bottom: 16px; color: #1a365d; }
-    p { margin-bottom: 16px; }
-    .note { background: #f7fafc; padding: 20px; border-radius: 8px; margin-top: 40px; font-size: 0.9rem; color: #718096; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --navy2:  #1a2e45;
+      --gold:   #c9a84c;
+      --gold-l: #e8c97a;
+      --white:  #ffffff;
+      --gray:   #f4f6f9;
+      --text:   #1e2a38;
+      --muted:  #6b7a8d;
+      --border: #dde3ec;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ─── HEADER ─────────────────────────────── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,27,42,0.95);
+      backdrop-filter: blur(8px);
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span { color: var(--gold); }
+
+    .header-cta {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+
+    .header-cta:hover { background: var(--gold-l); }
+
+    /* ─── HERO ────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy2) 60%, #1e3a5f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 30%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      padding: 5px 18px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .hero h1 em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,0.72);
+      max-width: 580px;
+      margin: 0 auto 48px;
+      line-height: 1.9;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, #b8862a 100%);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 16px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ─── STATS BAR ───────────────────────────── */
+    .stats-bar {
+      background: var(--gold);
+      padding: 0;
+    }
+
+    .stats-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      padding: 28px 24px;
+      gap: 16px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(13,27,42,0.75);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ─── SECTION BASE ────────────────────────── */
+    section { padding: 96px 24px; }
+
+    .container { max-width: 960px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 640px;
+    }
+
+    .divider {
+      width: 40px;
+      height: 3px;
+      background: var(--gold);
+      margin: 20px 0 40px;
+      border-radius: 2px;
+    }
+
+    /* ─── PROBLEM ─────────────────────────────── */
+    .problem { background: var(--gray); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .problem-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+
+    .problem-card .icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .problem-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .problem-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ─── SOLUTION ────────────────────────────── */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .solution-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: box-shadow 0.25s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-l));
+    }
+
+    .solution-card:hover {
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      transform: translateY(-4px);
+    }
+
+    .solution-icon {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.6rem;
+    }
+
+    .solution-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .solution-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    /* ─── STEPS ───────────────────────────────── */
+    .steps { background: var(--navy); }
+
+    .steps .section-title { color: var(--white); }
+    .steps .section-desc  { color: rgba(255,255,255,0.6); }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 48px;
+      position: relative;
+    }
+
+    .steps-list::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: rgba(201,168,76,0.25);
+    }
+
+    .step {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      padding: 32px 0;
+    }
+
+    .step + .step { border-top: 1px solid rgba(255,255,255,0.07); }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      padding-top: 12px;
+    }
+
+    .step-body p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.85;
+    }
+
+    /* ─── TESTIMONIALS ────────────────────────── */
+    .testimonials { background: var(--gray); }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 16px; left: 24px;
+      font-size: 4rem;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    .testimonial-text {
+      font-size: 0.92rem;
+      color: var(--text);
+      line-height: 1.9;
+      margin-top: 28px;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .author-info .name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    .author-info .meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    /* ─── FAQ ─────────────────────────────────── */
+    .faq-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    summary {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--navy);
+      padding: 20px 24px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+
+    summary:hover { background: var(--gray); }
+
+    summary::after {
+      content: '+';
+      font-size: 1.4rem;
+      color: var(--gold);
+      flex-shrink: 0;
+      line-height: 1;
+      transition: transform 0.25s;
+    }
+
+    details[open] summary::after { transform: rotate(45deg); }
+
+    .faq-body {
+      padding: 0 24px 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    /* ─── CTA ─────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(145deg, var(--navy) 0%, #1e3a5f 100%);
+      text-align: center;
+      padding: 96px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+
+    .cta-section .section-title { color: var(--white); }
+
+    .cta-section p {
+      color: rgba(255,255,255,0.68);
+      font-size: 1rem;
+      line-height: 1.9;
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .form-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 40px 36px;
+      max-width: 500px;
+      margin: 48px auto 0;
+      backdrop-filter: blur(4px);
+      position: relative;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group select option { color: var(--text); background: var(--white); }
+
+    .form-group input::placeholder { color: rgba(255,255,255,0.35); }
+
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--gold); }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold) 0%, #b8862a 100%);
+      color: var(--navy);
+      border: none;
+      border-radius: 50px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 6px 28px rgba(201,168,76,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(201,168,76,0.45);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    /* ─── FOOTER ──────────────────────────────── */
+    footer {
+      background: #090f17;
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────── */
+    @media (max-width: 640px) {
+      header { padding: 0 16px; }
+      section { padding: 72px 16px; }
+      .steps-list::before { left: 24px; }
+      .form-card { padding: 28px 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>仕組みで楽しく豊かな人生をつくる、<br>コンテンツ資産化の設計図。</h1>
-    <p>あなたの経験・知識・失敗談は、すでに「売れる商品の素材」です。<br>40代副業サラリーマンが仕組み化で本業超えを実現した、再現性のあるロードマップをすべて公開します。</p>
-    <p>※ これはCloudflare Pagesデプロイ用の仮LPです。前回作ったLPのHTML/CSS/JSで上書きしてください。</p>
-    <div class="note">
-      <strong>次のステップ：</strong><br>
-      1. このindex.htmlを前回作ったLPの内容で置き換える<br>
-      2. README_DEPLOY.md の手順に従ってGitHubへプッシュ<br>
-      3. Cloudflare Pagesでデプロイ
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Money<span>Shift</span></div>
+  <a href="#cta" class="header-cta">無料相談を申し込む</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">40代会社員のための資産形成プログラム</div>
+    <h1>
+      給与だけに頼る時代は、<br>
+      もう終わっている。<br>
+      <em>今日から、お金に働いてもらえ。</em>
+    </h1>
+    <p class="hero-sub">
+      老後2000万円問題、インフレ、物価高—。<br>
+      40代は「動けるラストチャンス」です。<br>
+      正しい副業・投資戦略で、5年後の未来を変えましょう。
+    </p>
+    <div class="hero-cta-group">
+      <a href="#cta" class="btn-primary">無料で戦略相談を申し込む</a>
+      <a href="#solution" class="btn-ghost">サービス詳細を見る</a>
+    </div>
+    <p class="hero-note">※ 相談・資料請求は完全無料です</p>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">2,400<small style="font-size:1.1rem">名+</small></div>
+      <div class="stat-label">累計相談実績</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">87<small style="font-size:1.1rem">%</small></div>
+      <div class="stat-label">6ヶ月以内に副収入を獲得</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">平均<small style="font-size:1rem"> </small>+38万</div>
+      <div class="stat-label">年間副収入（初年度）</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.9<small style="font-size:1.1rem">/5</small></div>
+      <div class="stat-label">顧客満足度</div>
     </div>
   </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="section-label">Problem</div>
+    <h2 class="section-title">あなたも、こんな不安を<br>感じていませんか？</h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      40代は収入がピークを迎えながら、教育費・住宅ローン・親の介護など支出も膨らむ時期。
+      今のまま会社員を続けるだけでは、老後に不安が残ります。
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="icon">💸</div>
+        <h3>給与は増えないのに、<br>物価だけが上がり続ける</h3>
+        <p>インフレが加速する中、実質的な手取りは年々目減りしています。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">📉</div>
+        <h3>老後資金が全然<br>足りる気がしない</h3>
+        <p>年金だけでは生活できない時代。2000万円以上を自力で準備する必要があります。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">⏱️</div>
+        <h3>副業を始めたいが<br>何から手をつけるか分からない</h3>
+        <p>情報が多すぎて、どれが自分に合っているのか判断できずに時間だけが過ぎていく。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🏦</div>
+        <h3>投資を始めたいが<br>損するのが怖い</h3>
+        <p>間違った判断で貯金を失いたくない。でも何もしないリスクの方が大きいことも知っている。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🔒</div>
+        <h3>会社一本に<br>依存したくない</h3>
+        <p>リストラ・早期退職。収入源が会社だけという現実への漠然とした恐怖を抱えている。</p>
+      </div>
+      <div class="problem-card">
+        <div class="icon">🤔</div>
+        <h3>信頼できる情報・<br>相談相手がいない</h3>
+        <p>ネットの情報は玉石混交。専門家に相談したいが、どこに行けばいいか分からない。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="container">
+    <div class="section-label">Solution</div>
+    <h2 class="section-title">MoneyShiftが提供する<br>3つのアプローチ</h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      あなたの収入・資産状況・ライフスタイルをヒアリングし、
+      40代会社員に最適化された個別戦略をご提案します。
+    </p>
+    <div class="solution-grid">
+      <div class="solution-card">
+        <div class="solution-icon">💼</div>
+        <h3>副業スターターパッケージ</h3>
+        <p>スキルの棚卸しから案件獲得まで、会社員でも無理なく月5〜20万円の副収入を実現するロードマップを設計。</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">📊</div>
+        <h3>資産運用・投資戦略設計</h3>
+        <p>NISA・iDeCoの最適活用から、インデックス投資・不動産活用まで、リスク許容度に合わせた長期戦略を構築。</p>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🔄</div>
+        <h3>キャリア×収入の多角化</h3>
+        <p>本業のスキルを活かしたフリーランス転換、複業、顧問・コンサル収入など、複数の収入源を設計します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <div class="container">
+    <div class="section-label" style="color:var(--gold-l)">How It Works</div>
+    <h2 class="section-title">始め方は、たった4ステップ</h2>
+    <div class="divider"></div>
+    <p class="section-desc">
+      相談から戦略の実行まで、専任アドバイザーが伴走します。
+    </p>
+    <div class="steps-list">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>無料相談を申し込む</h3>
+          <p>フォームに必要事項を入力するだけ。30秒で完了し、翌営業日以内にご連絡します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>現状ヒアリング（60分）</h3>
+          <p>現在の収入・資産・ライフプランを丁寧にヒアリング。オンラインで完結するので、全国どこからでも参加可能です。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>個別戦略レポートの提示</h3>
+          <p>あなた専用の「資産形成ロードマップ」を作成。副業の種類・投資配分・実行スケジュールを明示します。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>実行サポート＆月次レビュー</h3>
+          <p>計画を立てて終わりではなく、実行フェーズを伴走。月次の振り返りで軌道修正しながら目標へ向かいます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label">Voice</div>
+    <h2 class="section-title">参加者の声</h2>
+    <div class="divider"></div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          副業なんて自分には無理だと思っていましたが、本業のスキルを活かしたコンサル案件を3ヶ月で獲得。月15万円の副収入ができました。アドバイザーが具体的に動き方を教えてくれたのが大きかったです。
+        </p>
+        <div class="testimonial-author">
+          <div class="avatar">T.K</div>
+          <div class="author-info">
+            <div class="name">T.K さん（44歳）</div>
+            <div class="meta">製造業・部長職 / 副業開始6ヶ月</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          iDeCoとNISAを組み合わせた運用を提案してもらい、税制メリットだけで年間40万円以上の節税に。投資初心者でも分かりやすく説明していただき、安心して始められました。
+        </p>
+        <div class="testimonial-author">
+          <div class="avatar">M.S</div>
+          <div class="author-info">
+            <div class="name">M.S さん（47歳）</div>
+            <div class="meta">金融機関勤務 / 資産運用開始1年</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">
+          40代で副業を始めるのは遅すぎると思っていました。でも逆に、会社での経験があるから早く稼げると知り、驚きました。今では本業と合わせて年収が1.4倍になっています。
+        </p>
+        <div class="testimonial-author">
+          <div class="avatar">Y.N</div>
+          <div class="author-info">
+            <div class="name">Y.N さん（42歳）</div>
+            <div class="meta">IT企業・エンジニア / 複業歴8ヶ月</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">よくある質問</h2>
+    <div class="divider"></div>
+    <div class="faq-list">
+      <details>
+        <summary>副業は会社にバレませんか？</summary>
+        <div class="faq-body">
+          副業の種類や収入額によって、住民税の納付方法を変えることでリスクを抑えることができます。相談の中で、あなたの会社の就業規則や状況に応じた対策をご提案します。
+        </div>
+      </details>
+      <details>
+        <summary>投資の経験がなくても大丈夫ですか？</summary>
+        <div class="faq-body">
+          もちろんです。むしろ初心者の方ほど、正しい知識と順序で始めることが重要です。NISA・iDeCoの基礎から、リスクを抑えた長期運用まで、丁寧にサポートします。
+        </div>
+      </details>
+      <details>
+        <summary>相談は本当に無料ですか？</summary>
+        <div class="faq-body">
+          はい、初回の戦略相談（60分）は完全無料です。相談後にサービスをご利用いただくかどうかは、完全にあなたの判断にお任せします。無理な営業は一切行いません。
+        </div>
+      </details>
+      <details>
+        <summary>忙しい会社員でも続けられますか？</summary>
+        <div class="faq-body">
+          平日夜や土日のオンライン対応が可能です。また、無理なく継続できる副業・投資プランをご提案するため、本業に支障をきたすことはありません。
+        </div>
+      </details>
+      <details>
+        <summary>どんな副業を始めるか決まっていなくても大丈夫ですか？</summary>
+        <div class="faq-body">
+          大丈夫です。現職でのスキル・経験・好きなことをヒアリングしながら、あなたに合った副業の方向性を一緒に考えます。「何もわからない」状態からでもご参加いただけます。
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div style="position:relative">
+    <div class="section-label">Free Consultation</div>
+    <h2 class="section-title" style="max-width:600px;margin:0 auto 16px">
+      まず、話すだけでいい。<br>
+      無料相談を今すぐ申し込む
+    </h2>
+    <p>
+      相談は完全オンライン・60分・完全無料。<br>
+      「何から始めたらいいか分からない」という方こそ、まずはお話しください。
+    </p>
+    <div class="form-card">
+      <div class="form-group">
+        <label>お名前</label>
+        <input type="text" placeholder="山田 太郎">
+      </div>
+      <div class="form-group">
+        <label>メールアドレス</label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>年齢</label>
+        <select>
+          <option value="">選択してください</option>
+          <option>38〜40歳</option>
+          <option>41〜44歳</option>
+          <option>45〜48歳</option>
+          <option>49歳以上</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>特に興味があるテーマ</label>
+        <select>
+          <option value="">選択してください</option>
+          <option>副業・フリーランス</option>
+          <option>投資・資産運用</option>
+          <option>両方知りたい</option>
+        </select>
+      </div>
+      <button class="form-submit">無料で相談を申し込む →</button>
+      <p class="form-note">
+        ※ 個人情報は厳重に管理し、第三者への提供は一切行いません。<br>
+        ※ 翌営業日以内にメールにてご連絡します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Money<span>Shift</span></div>
+  <div class="footer-links">
+    <a href="#">プライバシーポリシー</a>
+    <a href="#">利用規約</a>
+    <a href="#">特定商取引法に基づく表記</a>
+    <a href="#">お問い合わせ</a>
+  </div>
+  <p class="footer-copy">© 2026 MoneyShift. All rights reserved.</p>
+</footer>
+
 </body>
 </html>
