@@ -3,1002 +3,949 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>40代からの資産形成・副業戦略 | MoneyShift</title>
-  <meta name="description" content="40代会社員のための資産形成・副業戦略。老後2000万円問題、収入の停滞…。今こそ動くべき理由と、正しい一歩を無料でご案内。">
+  <title>コンテンツビジネスの「立志」｜仕組みで、人生を変える。</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy:   #0d1b2a;
-      --navy2:  #1a2e45;
-      --gold:   #c9a84c;
-      --gold-l: #e8c97a;
-      --white:  #ffffff;
-      --gray:   #f4f6f9;
-      --text:   #1e2a38;
-      --muted:  #6b7a8d;
-      --border: #dde3ec;
-      --radius: 12px;
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #181818;
+      --text: #e8e8e8;
+      --text-muted: #888;
+      --accent: #c9a84c;
+      --accent-light: #e8c97a;
+      --white: #ffffff;
+      --border: #2a2a2a;
+      --red: #c0392b;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      background: var(--white);
-      line-height: 1.7;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 400;
+      line-height: 1.9;
+      font-size: 16px;
     }
 
-    /* ─── HEADER ─────────────────────────────── */
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(13,27,42,0.95);
-      backdrop-filter: blur(8px);
-      padding: 0 32px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    .logo {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.05em;
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .logo span { color: var(--gold); }
-
-    .header-cta {
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 10px 22px;
-      border-radius: 50px;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: background 0.2s;
-    }
-
-    .header-cta:hover { background: var(--gold-l); }
-
-    /* ─── HERO ────────────────────────────────── */
+    /* ===== HEADER / HERO ===== */
     .hero {
-      min-height: 100vh;
-      background: linear-gradient(145deg, var(--navy) 0%, var(--navy2) 60%, #1e3a5f 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--bg);
+      padding: 80px 0 60px;
       text-align: center;
-      padding: 120px 24px 80px;
-      position: relative;
-      overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 50% at 20% 60%, rgba(201,168,76,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 80% 30%, rgba(201,168,76,0.06) 0%, transparent 70%);
-    }
-
-    .hero-badge {
+    .hero-label {
       display: inline-block;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      padding: 5px 18px;
-      border-radius: 50px;
-      margin-bottom: 28px;
-      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: .18em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      margin-bottom: 32px;
+      text-transform: uppercase;
     }
 
     .hero h1 {
       font-family: 'Noto Serif JP', serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(22px, 5vw, 38px);
       font-weight: 700;
+      line-height: 1.6;
       color: var(--white);
-      line-height: 1.4;
-      margin-bottom: 28px;
-      position: relative;
-    }
-
-    .hero h1 em {
-      color: var(--gold);
-      font-style: normal;
-    }
-
-    .hero-sub {
-      font-size: clamp(0.95rem, 2vw, 1.1rem);
-      color: rgba(255,255,255,0.72);
-      max-width: 580px;
-      margin: 0 auto 48px;
-      line-height: 1.9;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold) 0%, #b8862a 100%);
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 16px 40px;
-      border-radius: 50px;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      box-shadow: 0 8px 30px rgba(201,168,76,0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(201,168,76,0.45);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: rgba(255,255,255,0.85);
-      font-weight: 500;
-      font-size: 1rem;
-      padding: 16px 36px;
-      border-radius: 50px;
-      text-decoration: none;
-      border: 1px solid rgba(255,255,255,0.3);
-      letter-spacing: 0.04em;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .hero-note {
-      margin-top: 20px;
-      font-size: 0.8rem;
-      color: rgba(255,255,255,0.4);
-    }
-
-    /* ─── STATS BAR ───────────────────────────── */
-    .stats-bar {
-      background: var(--gold);
-      padding: 0;
-    }
-
-    .stats-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-around;
-      flex-wrap: wrap;
-      padding: 28px 24px;
-      gap: 16px;
-    }
-
-    .stat-item {
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      font-size: 0.78rem;
-      color: rgba(13,27,42,0.75);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    /* ─── SECTION BASE ────────────────────────── */
-    section { padding: 96px 24px; }
-
-    .container { max-width: 960px; margin: 0 auto; }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
-      font-weight: 700;
-      line-height: 1.45;
-      color: var(--navy);
-      margin-bottom: 16px;
-    }
-
-    .section-desc {
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.9;
-      max-width: 640px;
-    }
-
-    .divider {
-      width: 40px;
-      height: 3px;
-      background: var(--gold);
-      margin: 20px 0 40px;
-      border-radius: 2px;
-    }
-
-    /* ─── PROBLEM ─────────────────────────────── */
-    .problem { background: var(--gray); }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-top: 48px;
-    }
-
-    .problem-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 32px 28px;
-      border-left: 4px solid var(--gold);
-      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
-    }
-
-    .problem-card .icon {
-      font-size: 2rem;
-      margin-bottom: 14px;
-    }
-
-    .problem-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 10px;
-      line-height: 1.5;
-    }
-
-    .problem-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    /* ─── SOLUTION ────────────────────────────── */
-    .solution-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 48px;
-    }
-
-    .solution-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 28px;
-      text-align: center;
-      transition: box-shadow 0.25s, transform 0.25s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .solution-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-l));
-    }
-
-    .solution-card:hover {
-      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
-      transform: translateY(-4px);
-    }
-
-    .solution-icon {
-      width: 64px;
-      height: 64px;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 1.6rem;
-    }
-
-    .solution-card h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .solution-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.85;
-    }
-
-    /* ─── STEPS ───────────────────────────────── */
-    .steps { background: var(--navy); }
-
-    .steps .section-title { color: var(--white); }
-    .steps .section-desc  { color: rgba(255,255,255,0.6); }
-
-    .steps-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      margin-top: 48px;
-      position: relative;
-    }
-
-    .steps-list::before {
-      content: '';
-      position: absolute;
-      left: 28px;
-      top: 20px;
-      bottom: 20px;
-      width: 2px;
-      background: rgba(201,168,76,0.25);
-    }
-
-    .step {
-      display: flex;
-      gap: 28px;
-      align-items: flex-start;
-      padding: 32px 0;
-    }
-
-    .step + .step { border-top: 1px solid rgba(255,255,255,0.07); }
-
-    .step-num {
-      flex-shrink: 0;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--navy);
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .step-body h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 8px;
-      padding-top: 12px;
-    }
-
-    .step-body p {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.85;
-    }
-
-    /* ─── TESTIMONIALS ────────────────────────── */
-    .testimonials { background: var(--gray); }
-
-    .testimonial-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 48px;
-    }
-
-    .testimonial-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 32px 28px;
-      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
-      position: relative;
-    }
-
-    .testimonial-card::before {
-      content: '\201C';
-      position: absolute;
-      top: 16px; left: 24px;
-      font-size: 4rem;
-      color: var(--gold);
-      font-family: Georgia, serif;
-      line-height: 1;
-      opacity: 0.5;
-    }
-
-    .testimonial-text {
-      font-size: 0.92rem;
-      color: var(--text);
-      line-height: 1.9;
-      margin-top: 28px;
-      margin-bottom: 24px;
-    }
-
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.9rem;
-      flex-shrink: 0;
-    }
-
-    .author-info .name {
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--navy);
-    }
-
-    .author-info .meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .stars {
-      color: var(--gold);
-      font-size: 0.85rem;
-      margin-bottom: 4px;
-    }
-
-    /* ─── FAQ ─────────────────────────────────── */
-    .faq-list {
-      margin-top: 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    details {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    summary {
-      font-size: 0.97rem;
-      font-weight: 700;
-      color: var(--navy);
-      padding: 20px 24px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      transition: background 0.2s;
-    }
-
-    summary:hover { background: var(--gray); }
-
-    summary::after {
-      content: '+';
-      font-size: 1.4rem;
-      color: var(--gold);
-      flex-shrink: 0;
-      line-height: 1;
-      transition: transform 0.25s;
-    }
-
-    details[open] summary::after { transform: rotate(45deg); }
-
-    .faq-body {
-      padding: 0 24px 24px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.9;
-    }
-
-    /* ─── CTA ─────────────────────────────────── */
-    .cta-section {
-      background: linear-gradient(145deg, var(--navy) 0%, #1e3a5f 100%);
-      text-align: center;
-      padding: 96px 24px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
-    }
-
-    .cta-section .section-title { color: var(--white); }
-
-    .cta-section p {
-      color: rgba(255,255,255,0.68);
-      font-size: 1rem;
-      line-height: 1.9;
-      max-width: 560px;
-      margin: 0 auto 40px;
-    }
-
-    .form-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 16px;
-      padding: 40px 36px;
-      max-width: 500px;
-      margin: 48px auto 0;
-      backdrop-filter: blur(4px);
-      position: relative;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.75);
-      margin-bottom: 8px;
-      letter-spacing: 0.04em;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 13px 16px;
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.08);
-      color: var(--white);
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .form-group select option { color: var(--text); background: var(--white); }
-
-    .form-group input::placeholder { color: rgba(255,255,255,0.35); }
-
-    .form-group input:focus,
-    .form-group select:focus { border-color: var(--gold); }
-
-    .form-submit {
-      width: 100%;
-      padding: 16px;
-      background: linear-gradient(135deg, var(--gold) 0%, #b8862a 100%);
-      color: var(--navy);
-      border: none;
-      border-radius: 50px;
-      font-family: 'Noto Sans JP', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      margin-top: 8px;
-      box-shadow: 0 6px 28px rgba(201,168,76,0.35);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .form-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 36px rgba(201,168,76,0.45);
-    }
-
-    .form-note {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.4);
-      margin-top: 14px;
-      text-align: center;
-    }
-
-    /* ─── FOOTER ──────────────────────────────── */
-    footer {
-      background: #090f17;
-      padding: 40px 24px;
-      text-align: center;
-    }
-
-    .footer-logo {
-      font-family: 'Noto Serif JP', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 16px;
-    }
-
-    .footer-logo span { color: var(--gold); }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
       margin-bottom: 20px;
     }
 
-    .footer-links a {
-      font-size: 0.82rem;
-      color: rgba(255,255,255,0.45);
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats .stat {
+      text-align: center;
+    }
+
+    .hero-stats .stat-num {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stats .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: .1em;
+    }
+
+    /* ===== CTA BUTTON ===== */
+    .btn-wrap {
+      text-align: center;
+      margin: 40px 0 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 18px 48px;
       text-decoration: none;
-      transition: color 0.2s;
+      letter-spacing: .06em;
+      transition: background .2s, transform .2s;
+      cursor: pointer;
+      border: none;
     }
 
-    .footer-links a:hover { color: var(--gold); }
-
-    .footer-copy {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.25);
+    .btn:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
     }
 
-    /* ─── RESPONSIVE ──────────────────────────── */
-    @media (max-width: 640px) {
-      header { padding: 0 16px; }
-      section { padding: 72px 16px; }
-      .steps-list::before { left: 24px; }
-      .form-card { padding: 28px 20px; }
+    .btn-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* ===== SECTION HEADINGS ===== */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: .2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    strong {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+      margin: 32px auto;
+    }
+
+    /* ===== FUTURE BOX ===== */
+    .future-box {
+      background: var(--bg3);
+      border-left: 3px solid var(--accent);
+      padding: 32px 28px;
+      margin: 32px 0;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 2;
+      color: #ccc;
+    }
+
+    /* ===== STORY BLOCK ===== */
+    .story-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 32px 28px;
+      margin: 32px 0;
+      border-radius: 2px;
+    }
+
+    /* ===== HIGHLIGHT LINE ===== */
+    .highlight {
+      background: rgba(201,168,76,.12);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin: 24px 0;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* ===== BREAD LIST ===== */
+    .bread-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .bread-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .bread-list li::before {
+      content: '▶';
+      color: var(--accent);
+      font-size: 10px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .bread-list li.star {
+      color: var(--white);
+      font-weight: 700;
+      background: rgba(201,168,76,.08);
+      padding: 16px 12px;
+      border-bottom: none;
+      border-top: 1px solid var(--accent);
+    }
+
+    /* ===== CHAPTER CARD ===== */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .chapter-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      border-radius: 2px;
+    }
+
+    .chapter-num {
+      font-size: 11px;
+      letter-spacing: .15em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .chapter-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .chapter-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .chapter-desc {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    /* ===== BONUS ===== */
+    .bonus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bonus-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .bonus-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 36px;
+      text-align: center;
+    }
+
+    .bonus-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .bonus-desc {
+      font-size: 14px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .bonus-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      letter-spacing: .08em;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ===== PRICE ===== */
+    .price-box {
+      background: var(--bg3);
+      border: 1px solid var(--accent);
+      padding: 48px 32px;
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .price-anchor {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-bottom: 8px;
+    }
+
+    .price-main {
+      font-size: clamp(40px, 10vw, 64px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .price-tax {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .price-daily {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+
+    /* ===== QA ===== */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .qa-item {
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .qa-q::before {
+      content: 'Q.';
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .qa-a {
+      font-size: 15px;
+      color: var(--text);
+      padding-left: 28px;
+      margin: 0;
+      line-height: 1.9;
+    }
+
+    /* ===== PS / FOOTER ===== */
+    .ps-section {
+      background: var(--bg2);
+      padding: 60px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .ps-text {
+      font-size: 15px;
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      background: #050505;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--text); }
+
+    /* ===== TWO-COL BINARY ===== */
+    .binary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      margin: 32px 0;
+    }
+
+    .binary-col {
+      background: var(--bg2);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .binary-col.bad { border-top: 3px solid var(--red); }
+    .binary-col.good { border-top: 3px solid var(--accent); }
+
+    .binary-col-label {
+      font-size: 11px;
+      letter-spacing: .15em;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .binary-col.bad .binary-col-label { color: var(--red); }
+    .binary-col.good .binary-col-label { color: var(--accent); }
+
+    .binary-col p { font-size: 14px; margin: 0; line-height: 1.8; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      section { padding: 60px 0; }
+      .hero { padding: 60px 0 40px; }
+      .hero-stats { gap: 24px; }
+      .binary { grid-template-columns: 1fr; }
+      .bonus-item { flex-direction: column; gap: 12px; }
     }
   </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header>
-  <div class="logo">Money<span>Shift</span></div>
-  <a href="#cta" class="header-cta">無料相談を申し込む</a>
-</header>
-
-<!-- HERO -->
-<section class="hero">
-  <div>
-    <div class="hero-badge">40代会社員のための資産形成プログラム</div>
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-label">Mas × コンテンツビジネス</div>
     <h1>
-      給与だけに頼る時代は、<br>
-      もう終わっている。<br>
-      <em>今日から、お金に働いてもらえ。</em>
+      副業を頑張っても、<br>
+      なぜか<em>前に進まない</em>——<br>
+      その本当の理由を、<br>
+      知っていますか？
     </h1>
-    <p class="hero-sub">
-      老後2000万円問題、インフレ、物価高—。<br>
-      40代は「動けるラストチャンス」です。<br>
-      正しい副業・投資戦略で、5年後の未来を変えましょう。
-    </p>
-    <div class="hero-cta-group">
-      <a href="#cta" class="btn-primary">無料で戦略相談を申し込む</a>
-      <a href="#solution" class="btn-ghost">サービス詳細を見る</a>
-    </div>
-    <p class="hero-note">※ 相談・資料請求は完全無料です</p>
-  </div>
-</section>
+    <p class="hero-sub">「労働」ではなく「仕組み」で生きる。<br>コンテンツビジネスの設計図から、すべてが変わる。</p>
 
-<!-- STATS BAR -->
-<div class="stats-bar">
-  <div class="stats-inner">
-    <div class="stat-item">
-      <div class="stat-num">2,400<small style="font-size:1.1rem">名+</small></div>
-      <div class="stat-label">累計相談実績</div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">100万+</span>
+        <span class="stat-label">副業月収</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3.3万</span>
+        <span class="stat-label">Xフォロワー</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">200名+</span>
+        <span class="stat-label">受講生</span>
+      </div>
     </div>
-    <div class="stat-item">
-      <div class="stat-num">87<small style="font-size:1.1rem">%</small></div>
-      <div class="stat-label">6ヶ月以内に副収入を獲得</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">平均<small style="font-size:1rem"> </small>+38万</div>
-      <div class="stat-label">年間副収入（初年度）</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num">4.9<small style="font-size:1.1rem">/5</small></div>
-      <div class="stat-label">顧客満足度</div>
+
+    <div class="btn-wrap">
+      <a href="#price" class="btn">今すぐ申し込む →</a>
+      <p class="btn-note">49,800円（税込）/ 分割払い対応</p>
     </div>
   </div>
 </div>
 
-<!-- PROBLEM -->
-<section class="problem">
+<!-- ===== BLOCK 1: 導入文 ===== -->
+<section>
   <div class="container">
-    <div class="section-label">Problem</div>
-    <h2 class="section-title">あなたも、こんな不安を<br>感じていませんか？</h2>
-    <div class="divider"></div>
-    <p class="section-desc">
-      40代は収入がピークを迎えながら、教育費・住宅ローン・親の介護など支出も膨らむ時期。
-      今のまま会社員を続けるだけでは、老後に不安が残ります。
-    </p>
-    <div class="problem-grid">
-      <div class="problem-card">
-        <div class="icon">💸</div>
-        <h3>給与は増えないのに、<br>物価だけが上がり続ける</h3>
-        <p>インフレが加速する中、実質的な手取りは年々目減りしています。</p>
+    <div class="section-label">Introduction</div>
+    <h2>真面目に働くほど、消耗していく。<br>この矛盾に気づいていますか？</h2>
+
+    <p>はじめまして。<strong>Mas</strong>と申します。</p>
+
+    <p>現役会社員をしながら、コンテンツビジネスの仕組みで<strong>副業月収100万円を超え</strong>、Xフォロワー3.3万人・セミナー受講生200名超。</p>
+
+    <p>家族との時間を削ることなく、睡眠を削ることなく、「今日は仕事どうしようかな」と自分で選べる生活を手に入れました。</p>
+
+    <div class="highlight">
+      ——ここで正直に言います。<br>
+      「この人だから稼げるんでしょ」と思った方、少し待ってください。
+    </div>
+
+    <p><strong>2年前の僕は、あなたと同じ場所にいました。</strong></p>
+
+    <p>副業を始めてからずっと、「頑張れば稼げる」と信じて動き続けていました。発信して、コンテンツ作って——稼いでいるように見えて、<strong>気づけば自分の時間は全部、誰かのために使われていた。</strong></p>
+
+    <p>「これ、会社員と変わらなくないか？」</p>
+
+    <p>そう気づいた瞬間、背筋が冷えました。そして同時に、もう一つのことに気づいたんです。</p>
+
+    <div class="highlight">
+      <strong>「問題は、頑張りが足りないことじゃない。設計がなかったことだ」</strong>——と。
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 2: 最高の未来 ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Future</div>
+    <h2>「今日も仕事休もう」と思ったとき、<br>収入が止まらない生活へ</h2>
+
+    <div class="future-box">
+      朝、子どもを見送った後に<br>
+      静かにコーヒーを飲みながら<br>
+      スマホで口座残高を確認する。<br><br>
+      昨日も、自分が寝ている間に<br>
+      誰かが学んで、感謝してくれていた。
+    </div>
+
+    <p>特別なことをしなくても、<strong>コンテンツが「自動販売機」として動き続けている。</strong></p>
+    <p>Zoomも、個別サポートも、手動でのやりとりも、何もない。ただ、設計図の通りに仕組みが動いているだけ。</p>
+    <p>「あなたから学びたい」と見ず知らずの人が口座に振り込んでくれる。それが、コンテンツビジネスを「仕組み化」するということです。</p>
+
+    <div class="highlight">
+      <strong>設計図さえあれば、誰にでも再現できる構造です。</strong><br>
+      完璧に整っていなくても、たたき台が1枚あるだけで動き始めることができます。
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 3: 最悪の未来 ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Story</div>
+    <h2>それが手に入らなかった頃の私は、<br>あなたと同じ場所に立っていました</h2>
+
+    <p>少し、僕の話をさせてください。</p>
+
+    <div class="story-block">
+      <p>副業を本格的に始めた当初、僕はブログを書いていました。妻と娘が眠った深夜に、一人でパソコンの前に座って黙々と記事を書き続けた。</p>
+      <p><strong>2年間、毎日のように書き続けて——月に入ってくるお金は、数百円でした。</strong></p>
+      <p>本業では、精神的に限界まで追い詰められた時期がありました。職場の人間関係が壊れ、毎朝起きるたびに体が動かなくなっていった。</p>
+      <p>「もう消えてしまいたい」と、本気でそう思った夜が、確かにありました。</p>
+      <p>それでも副業をやめなかったのは、<strong>家族を守りたい、という一点だけでした。</strong></p>
+    </div>
+
+    <p>でも今振り返ると、あの遠回りには全部、理由があった。</p>
+
+    <div class="highlight">
+      <strong>「頑張ること」ではなく、「設計すること」を知らなかった——</strong><br>
+      それだけが、問題だったのです。
+    </div>
+
+    <p>もしあの頃に、設計の順番を教えてくれる人がいたら。「いきなり作り始めるから失敗する」という一言をもっと早く知っていたら——今より早く、今より少ない消耗で、同じ場所に立てていたはずです。</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 4: 再び最高の未来 ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Turning Point</div>
+    <h2>変わったのは「努力の量」ではなく、<br>「設計の順番」でした</h2>
+
+    <p>稼いでいる人と稼げない人の差は、才能でも、フォロワー数でも、実績でもなかった。</p>
+
+    <div class="highlight">
+      <strong>「上流（設計）」に時間をかけているかどうか。</strong><br>
+      ただ、それだけでした。
+    </div>
+
+    <div class="binary">
+      <div class="binary-col bad">
+        <div class="binary-col-label">設計なしで動く人</div>
+        <p>作り直し、迷い、疲弊していった。途中で何度も立ち止まり、手戻りが増え続ける。</p>
       </div>
-      <div class="problem-card">
-        <div class="icon">📉</div>
-        <h3>老後資金が全然<br>足りる気がしない</h3>
-        <p>年金だけでは生活できない時代。2000万円以上を自力で準備する必要があります。</p>
+      <div class="binary-col good">
+        <div class="binary-col-label">設計してから動く人</div>
+        <p>いざ作り始めると驚くほど速く動けた。発信・商品・セールスが一本の線でつながる。</p>
       </div>
-      <div class="problem-card">
-        <div class="icon">⏱️</div>
-        <h3>副業を始めたいが<br>何から手をつけるか分からない</h3>
-        <p>情報が多すぎて、どれが自分に合っているのか判断できずに時間だけが過ぎていく。</p>
+    </div>
+
+    <p>でも設計の順番を変えた瞬間から、すべてが変わり始めました。</p>
+
+    <div class="highlight">
+      <strong>「仕組みの戦略と設計」×「経験・感情を乗せた発信」</strong><br><br>
+      どちらか一方だけでは、今のAI時代に選ばれない。<br>
+      <strong>両方を持てる人だけが、長く愛されるコンテンツをつくれる。</strong>
+    </div>
+
+    <p>上流の設計図が一枚あるだけで、SNSの発信も、商品の中身も、セールスの言葉も——全部が一本の線でつながる。凡人が天才に勝てる唯一の場所は、上流設計にある——そう断言できるのは、僕自身がその差を身をもって体験したからです。</p>
+  </div>
+</section>
+
+<!-- ===== BLOCK 5: 商品開発ストーリー ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Why This Course</div>
+    <h2>「いきなり作り始めるから失敗する」——<br>その一言を、もっと早く知りたかった</h2>
+
+    <p>正直に言います。この講座を作ったのには、理由があります。</p>
+
+    <p>コンテンツビジネスで最初の壁にぶつかる人のほとんどは、<strong>「何から手をつければいいかわからない」</strong>という状態にいます。</p>
+
+    <div class="story-block">
+      <p>やってはいるが成果が出ない。<br>
+      疲弊してきている。それでもやめられない。<br><br>
+      そういう声を、本当にたくさん聞いてきました。</p>
+    </div>
+
+    <p>だから、この講座は——コンテンツビジネスの<strong>全体像・自分資産の棚卸し・設計の骨子・ブランディング・コンテンツ集客</strong>を、一本の流れで学べるように設計しました。</p>
+
+    <div class="highlight">
+      「設計図なしで前に進もうとしている人」を、<br>
+      <strong>「あとは作るだけ」の状態</strong>に連れていく——<br>
+      それだけに、全力を注いだ講座です。
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 6: 商品説明 ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Product</div>
+    <h2>コンテンツビジネスの「立志」</h2>
+    <p style="font-size:15px; color:var(--text-muted); margin-top:-16px; margin-bottom:32px;">〜やり続けているのに前に進まない——その理由は「設計」にある〜</p>
+
+    <p>「立志」は、コンテンツビジネスの全体像から上流設計まで——<strong>仕組みが動き始めるための基礎を、一本の流れで身につける講座</strong>です。</p>
+
+    <p>この講座が終わる頃には、<strong>「あとは作るだけ」に向けた設計図のたたき台</strong>が手元に残ります。完璧な企画書は、まだなくていい。でも設計の軸と地図を持てば、次の一歩はまるで違う。</p>
+
+    <div class="binary">
+      <div class="binary-col bad">
+        <div class="binary-col-label">設計図がない人</div>
+        <p>迷い、手戻り、疲弊が続く。3ヶ月後も同じ場所にいる。</p>
       </div>
-      <div class="problem-card">
-        <div class="icon">🏦</div>
-        <h3>投資を始めたいが<br>損するのが怖い</h3>
-        <p>間違った判断で貯金を失いたくない。でも何もしないリスクの方が大きいことも知っている。</p>
-      </div>
-      <div class="problem-card">
-        <div class="icon">🔒</div>
-        <h3>会社一本に<br>依存したくない</h3>
-        <p>リストラ・早期退職。収入源が会社だけという現実への漠然とした恐怖を抱えている。</p>
-      </div>
-      <div class="problem-card">
-        <div class="icon">🤔</div>
-        <h3>信頼できる情報・<br>相談相手がいない</h3>
-        <p>ネットの情報は玉石混交。専門家に相談したいが、どこに行けばいいか分からない。</p>
+      <div class="binary-col good">
+        <div class="binary-col-label">設計図がある人</div>
+        <p>自動で動く仕組みが見え始める。3ヶ月後の行動量が全然違う。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SOLUTION -->
-<section class="solution" id="solution">
+<!-- ===== BLOCK 7: ブレッド ===== -->
+<section>
   <div class="container">
-    <div class="section-label">Solution</div>
-    <h2 class="section-title">MoneyShiftが提供する<br>3つのアプローチ</h2>
-    <div class="divider"></div>
-    <p class="section-desc">
-      あなたの収入・資産状況・ライフスタイルをヒアリングし、
-      40代会社員に最適化された個別戦略をご提案します。
-    </p>
-    <div class="solution-grid">
-      <div class="solution-card">
-        <div class="solution-icon">💼</div>
-        <h3>副業スターターパッケージ</h3>
-        <p>スキルの棚卸しから案件獲得まで、会社員でも無理なく月5〜20万円の副収入を実現するロードマップを設計。</p>
+    <div class="section-label">Benefits</div>
+    <h2>この講座を受け取ったあなたが、<br>手にするもの</h2>
+    <p>設計図づくりの一本の流れの中に、これだけの「わかる」が詰まっています。</p>
+
+    <ul class="bread-list">
+      <li class="star">真面目に動くほど消耗していく——「いきなり作るから失敗する」構造の正体とは</li>
+      <li class="star">なぜ頑張るほど「働くのをやめると仕組みが止まる」罠にハマるのか——構造を知らないまま動き続ける怖さ</li>
+      <li>コンテンツビジネスの全体像とは——設計→商品→集客の流れを一本で理解する方法</li>
+      <li>コンテンツ資産の方程式とは何か——寝ている間にも価値が届く「ストック型」の仕組み</li>
+      <li>なぜ学校教育・会社員思考のままでは時間の切り売りから抜け出せないのか</li>
+      <li>「時間で売る」から抜け出す——自分の仕組みで完結するコンテンツを作る方法</li>
+      <li>凡人が天才に勝てる唯一の場所とは——上流設計にエネルギーを注ぐべき理由</li>
+      <li>設計図を先に持つと発信がブレなくなる——その仕組みの正体とは</li>
+      <li>なぜフォロワーではなくリストを資産にすべきなのか——売上＝リスト×成約率×LTVの本質</li>
+      <li><strong>DRMとは何か——集客から教育・販売まで「一本の導線」でつながる仕組みの全貌</strong></li>
+      <li>AIや大手企業に勝たなくていい理由——個人だからこそ使えるポジション戦略とは</li>
+      <li>AIにできないことの正体——あなたの経験と感情が、仕組みの中でコンテンツになる理由</li>
+      <li>なぜプラットフォーム頼みのリストは脆いのか——許可型メーリングを持つ秘訣</li>
+      <li>「あなたから買いたい」を生む仕組みの正体——コンテンツビジネスがファン化ビジネスである理由</li>
+      <li>失敗・挫折・疲弊した経験こそが「最強のコンテンツ素材」になる理由とは</li>
+      <li>実績ゼロでも戦えるプロセスエコノミーの秘訣</li>
+      <li>なぜ「好き×得意」だけでは稼げないのか——HARMの法則で需要との交差点を見つける方法</li>
+      <li><strong>自己分析をAIで加速する方法——「何を書けばいいかわからない」を突破する補助ツールの使い方</strong></li>
+      <li>自分軸の言語化とは何か——「何のために・誰に・何を・どの形で」を一言に落とす方法</li>
+      <li>なぜ先に設計しないと、発信も商品作りも迷子になるのか</li>
+      <li>競合調査で「自分が勝てる市場」の正体を見つける方法</li>
+      <li>「問題意識の層」を主戦場にする理由——ターゲット解像度の上げ方とペルソナの作り方</li>
+      <li>マインドシェアの正体とは——「〇〇といえばあなた」を作る発信設計の秘訣</li>
+      <li>ポジショニングとは何か——「脳内の座席」を取るコンセプトのたたき台の作り方</li>
+      <li><strong>成長戦略のたたき台とは何か——設計後に小さく売り、コンサル・自動化へ段階的に進む地図の描き方</strong></li>
+      <li>ブランディングの本質とは——買う前から価値を感じてもらう仕組みの作り方</li>
+      <li>なぜ「全員に刺さる発信」は誰にも刺さらないのか——ヒーローズジャーニーで軸を固める方法</li>
+      <li>逆ブランディングの正体とは——一瞬でブランドを崩すNGパターンと回避の秘訣</li>
+      <li><strong>コンテンツ集客とは何か——有益な情報を並べるだけでは人が動かない理由と、本当の入口</strong></li>
+      <li>なぜノウハウだけではファンにならないのか——感情と体験を前面に出す集客の方法</li>
+      <li>刺さるコンテンツの4要素とは——憧れ・理解・感動・逆転と希望の使い方</li>
+      <li>SNSで数字が伸びない人の思考回路とは——「一人への手紙」として書くべき理由</li>
+      <li>なぜ媒体を絞らないと集客が分散するのか——リスト導線とセットで選ぶ媒体の秘訣</li>
+      <li>プロフィールと動線設計の正体とは——複数の接点を一本に束ねる方法</li>
+      <li>ストーリーコンテンツを作る方法——時間軸・コアメッセージ・型の使い方</li>
+      <li>なぜ「成果が出ない＝失敗」と感じてしまうのか——仕込み中を乗り越えるマインドの秘訣</li>
+      <li class="star">なぜ設計なしで動き始めると、迷いと手戻りが増え続けるのか——「仕組み」は作り始める前に設計するものである理由</li>
+      <li class="star">設計図がある人とない人——自動で動く仕組みが見え始める3ヶ月後の差とは</li>
+    </ul>
+
+    <div class="btn-wrap" style="margin-top:48px;">
+      <a href="#price" class="btn">申し込みはこちら →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOCK 8: 商品構成 ===== -->
+<section>
+  <div class="container">
+    <div class="section-label">Curriculum</div>
+    <h2>上流設計の基礎を固める、<br>5つの章（＋ロードマップ）</h2>
+    <p>この講座は、ロードマップを含む6パートで構成されています。1パートずつ進むたびに、設計図のパーツが積み上がっていきます。</p>
+
+    <div class="chapter-list">
+      <div class="chapter-card">
+        <div class="chapter-num">ROADMAP</div>
+        <div class="chapter-title">ロードマップ（はじめに）</div>
+        <div class="chapter-sub">自動で動く仕組みへの全体図・学び方・志と覚悟</div>
+        <p class="chapter-desc">この講座の全体像と、コンテンツビジネスの「自動化ロードマップ」をお渡しします。地図を持ってから動き始めると、迷いが激減します。このロードマップの先に、月30万円の仕組みが<strong>見え始める</strong>道筋があります。</p>
       </div>
-      <div class="solution-card">
-        <div class="solution-icon">📊</div>
-        <h3>資産運用・投資戦略設計</h3>
-        <p>NISA・iDeCoの最適活用から、インデックス投資・不動産活用まで、リスク許容度に合わせた長期戦略を構築。</p>
+      <div class="chapter-card">
+        <div class="chapter-num">CHAPTER 1</div>
+        <div class="chapter-title">コンテンツビジネスの全体像</div>
+        <div class="chapter-sub">「働くのをやめると収入が止まる」構造を超える</div>
+        <p class="chapter-desc">コンテンツビジネスの仕組み・資産方程式・リストマーケティングの基礎を理解します。AIや大手と戦わない個人の戦略と、ファン化ビジネスの本質まで。ここで全体像を掴むことで、以降の章が一本の線でつながります。</p>
       </div>
-      <div class="solution-card">
-        <div class="solution-icon">🔄</div>
-        <h3>キャリア×収入の多角化</h3>
-        <p>本業のスキルを活かしたフリーランス転換、複業、顧問・コンサル収入など、複数の収入源を設計します。</p>
+      <div class="chapter-card">
+        <div class="chapter-num">CHAPTER 2</div>
+        <div class="chapter-title">自分資産を発掘しよう</div>
+        <div class="chapter-sub">過去の泥臭い経験が、唯一無二のコンテンツになる</div>
+        <p class="chapter-desc">実績がなくても戦える。失敗・挫折・コンプレックスこそが最強のコンテンツ素材です。「その時どんな感情だったか」まで掘り下げる棚卸し法と、HARMの法則で需要との交差点を見つけるワークを行います。</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">CHAPTER 3</div>
+        <div class="chapter-title">コンテンツビジネスを設計する</div>
+        <div class="chapter-sub">自分軸・ターゲット・コンセプト・商品の骨子を一枚に</div>
+        <p class="chapter-desc">「誰に・何を・どう届けて・どうなるか」をたった一文に凝縮する設計の型。競合調査→ターゲット→コンセプト→商品の骨子の順番で、<strong>「あとは作るだけ」に向けた設計図のたたき台</strong>を完成させます。</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">CHAPTER 4</div>
+        <div class="chapter-title">ブランディング</div>
+        <div class="chapter-sub">ブランディングの本質と、逆ブランディングを避ける秘訣</div>
+        <p class="chapter-desc">「買う前から価値を感じてもらう仕組み」こそが、ブランディングの正体です。ヒーローズジャーニーで発信の軸を作り、「共感×人間味」で選ばれる時代の戦い方へ。逆ブランディングのNGパターンも網羅します。</p>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">CHAPTER 5</div>
+        <div class="chapter-title">コンテンツ集客</div>
+        <div class="chapter-sub">なぜノウハウだけではファンにならないのか</div>
+        <p class="chapter-desc">「感情と体験を売れ」——AIにできない集客の本質を解説します。刺さるコンテンツの4要素、SNSで関係の質を育てる方法、媒体の選び方、ストーリーコンテンツを作る方法まで。「発信してもファンが生まれない」人が根本から変わる内容です。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- STEPS -->
-<section class="steps">
+<!-- ===== BLOCK 9: 特典 ===== -->
+<section>
   <div class="container">
-    <div class="section-label" style="color:var(--gold-l)">How It Works</div>
-    <h2 class="section-title">始め方は、たった4ステップ</h2>
-    <div class="divider"></div>
-    <p class="section-desc">
-      相談から戦略の実行まで、専任アドバイザーが伴走します。
-    </p>
-    <div class="steps-list">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-body">
-          <h3>無料相談を申し込む</h3>
-          <p>フォームに必要事項を入力するだけ。30秒で完了し、翌営業日以内にご連絡します。</p>
+    <div class="section-label">Bonus</div>
+    <h2>参加特典——<br>この講座だけで終わらせない、<br>5つのサポート</h2>
+
+    <div class="bonus-list">
+      <div class="bonus-item">
+        <div class="bonus-num">①</div>
+        <div>
+          <div class="bonus-title">設計図ワークシート</div>
+          <p class="bonus-desc">自分軸・ターゲット・コンセプト・商品設計を1枚に整理できるシート。講座を受けながら書き込んでいくだけで、設計図のたたき台が完成します。</p>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-body">
-          <h3>現状ヒアリング（60分）</h3>
-          <p>現在の収入・資産・ライフプランを丁寧にヒアリング。オンラインで完結するので、全国どこからでも参加可能です。</p>
+      <div class="bonus-item">
+        <div class="bonus-num">②</div>
+        <div>
+          <div class="bonus-title">音声解説＋文字起こしテキスト</div>
+          <p class="bonus-desc">ワークシートの記入方法を音声で丁寧に解説。通勤中・家事中でも耳から学べます。</p>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-body">
-          <h3>個別戦略レポートの提示</h3>
-          <p>あなた専用の「資産形成ロードマップ」を作成。副業の種類・投資配分・実行スケジュールを明示します。</p>
+      <div class="bonus-item">
+        <div class="bonus-num">③</div>
+        <div>
+          <div class="bonus-title">「あとは作るだけ」確認チェックリスト</div>
+          <p class="bonus-desc">設計図が「完成した状態」かどうかをセルフチェックできるリスト。次のステップへ進むタイミングを自分で判断できます。</p>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-body">
-          <h3>実行サポート＆月次レビュー</h3>
-          <p>計画を立てて終わりではなく、実行フェーズを伴走。月次の振り返りで軌道修正しながら目標へ向かいます。</p>
+      <div class="bonus-item">
+        <div class="bonus-num">④</div>
+        <div>
+          <div class="bonus-title">補講音声・特典コンテンツ</div>
+          <p class="bonus-desc">講座本編を補完する音声コンテンツ。本編だけでは伝えきれなかった視点を、もう一歩深くお届けします。</p>
+        </div>
+      </div>
+      <div class="bonus-item" style="border:1px solid var(--accent);">
+        <div class="bonus-num">⑤</div>
+        <div>
+          <div class="bonus-title">伴走型オンラインスクール参加権 <span class="bonus-badge">最大の目玉</span></div>
+          <p class="bonus-desc">インフルエンサーも多数在籍する、伴走型コミュニティ。ニーズに応じて歩行音声・動画・講義形式で継続サポート。動画自走型の「門下生」から、Masと共に歩む「塾生」へ。学びを「一人で抱える」のではなく、仲間と共に前に進める環境です。コミュニティ単体でも数万円相当の価値があります。</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="testimonials">
+<!-- ===== BLOCK 10: 価格 ===== -->
+<section id="price">
   <div class="container">
-    <div class="section-label">Voice</div>
-    <h2 class="section-title">参加者の声</h2>
-    <div class="divider"></div>
-    <div class="testimonial-grid">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">
-          副業なんて自分には無理だと思っていましたが、本業のスキルを活かしたコンサル案件を3ヶ月で獲得。月15万円の副収入ができました。アドバイザーが具体的に動き方を教えてくれたのが大きかったです。
-        </p>
-        <div class="testimonial-author">
-          <div class="avatar">T.K</div>
-          <div class="author-info">
-            <div class="name">T.K さん（44歳）</div>
-            <div class="meta">製造業・部長職 / 副業開始6ヶ月</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">
-          iDeCoとNISAを組み合わせた運用を提案してもらい、税制メリットだけで年間40万円以上の節税に。投資初心者でも分かりやすく説明していただき、安心して始められました。
-        </p>
-        <div class="testimonial-author">
-          <div class="avatar">M.S</div>
-          <div class="author-info">
-            <div class="name">M.S さん（47歳）</div>
-            <div class="meta">金融機関勤務 / 資産運用開始1年</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p class="testimonial-text">
-          40代で副業を始めるのは遅すぎると思っていました。でも逆に、会社での経験があるから早く稼げると知り、驚きました。今では本業と合わせて年収が1.4倍になっています。
-        </p>
-        <div class="testimonial-author">
-          <div class="avatar">Y.N</div>
-          <div class="author-info">
-            <div class="name">Y.N さん（42歳）</div>
-            <div class="meta">IT企業・エンジニア / 複業歴8ヶ月</div>
-          </div>
-        </div>
-      </div>
+    <div class="section-label">Investment</div>
+    <h2>正直に話します。<br>この設計の力の本当のコストと価値について</h2>
+
+    <p>この講座で学ぶ内容を他の方法で手に入れようとすると——</p>
+    <p>同じ設計の考え方をコンサルで学ぼうとすると、<strong>30万円以上</strong>かかります。独学で試行錯誤を重ねると、僕のように<strong>年単位の時間</strong>が消えます。</p>
+
+    <div class="price-box">
+      <p class="price-anchor">コンサル費用：300,000円以上</p>
+      <div class="price-main">¥49,800</div>
+      <p class="price-tax">税込 / コミュニティ・ワークシート・音声特典すべて込み</p>
+      <p class="price-daily">1年間で割ると <strong>1日あたり約136円</strong> の投資</p>
+      <a href="#" class="btn">今すぐ申し込む →</a>
+      <p class="btn-note" style="margin-top:16px;">クレジットカード（一括・分割）/ 銀行振込 対応</p>
     </div>
+
+    <p style="text-align:center; font-size:14px; color:var(--text-muted);">コンサル1回分にも満たない投資で、<br>自動で動くコンテンツの仕組みを設計する力が手に入ります。</p>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq">
+<!-- ===== BLOCK 12: Q&A ===== -->
+<section>
   <div class="container">
     <div class="section-label">FAQ</div>
-    <h2 class="section-title">よくある質問</h2>
-    <div class="divider"></div>
-    <div class="faq-list">
-      <details>
-        <summary>副業は会社にバレませんか？</summary>
-        <div class="faq-body">
-          副業の種類や収入額によって、住民税の納付方法を変えることでリスクを抑えることができます。相談の中で、あなたの会社の就業規則や状況に応じた対策をご提案します。
-        </div>
-      </details>
-      <details>
-        <summary>投資の経験がなくても大丈夫ですか？</summary>
-        <div class="faq-body">
-          もちろんです。むしろ初心者の方ほど、正しい知識と順序で始めることが重要です。NISA・iDeCoの基礎から、リスクを抑えた長期運用まで、丁寧にサポートします。
-        </div>
-      </details>
-      <details>
-        <summary>相談は本当に無料ですか？</summary>
-        <div class="faq-body">
-          はい、初回の戦略相談（60分）は完全無料です。相談後にサービスをご利用いただくかどうかは、完全にあなたの判断にお任せします。無理な営業は一切行いません。
-        </div>
-      </details>
-      <details>
-        <summary>忙しい会社員でも続けられますか？</summary>
-        <div class="faq-body">
-          平日夜や土日のオンライン対応が可能です。また、無理なく継続できる副業・投資プランをご提案するため、本業に支障をきたすことはありません。
-        </div>
-      </details>
-      <details>
-        <summary>どんな副業を始めるか決まっていなくても大丈夫ですか？</summary>
-        <div class="faq-body">
-          大丈夫です。現職でのスキル・経験・好きなことをヒアリングしながら、あなたに合った副業の方向性を一緒に考えます。「何もわからない」状態からでもご参加いただけます。
-        </div>
-      </details>
+    <h2>よくある質問——<br>参加を迷っている方へ</h2>
+
+    <div class="qa-list">
+      <div class="qa-item">
+        <div class="qa-q">副業初心者・会社員でも取り組めますか？</div>
+        <p class="qa-a">はい、むしろこの講座はそのような方のために作りました。本業を続けながら、隙間時間で設計図のたたき台を仕上げられる設計になっています。</p>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">実績がなくても大丈夫ですか？</div>
+        <p class="qa-a">大丈夫です。「実績がない」は、この講座では武器になります。過去の失敗・挫折・コンプレックスが最強のコンテンツ素材になることを、第2章で体験していただけます。</p>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">DRM・MVPはどこまで扱いますか？</div>
+        <p class="qa-a">DRMの全体像（ファネルのイメージ・集客から販売までの流れ）はお伝えします。DRMの詳細設計・MVPの精密戦略・PMM精密検証は、本講座の範囲外となります（今後の上位コンテンツで扱う予定です）。</p>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">コンテンツ形式は何ですか？</div>
+        <p class="qa-a">動画講座（音声でも学習可能）です。スマートフォンでもご視聴いただけます。</p>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">作業時間はどのくらい必要ですか？</div>
+        <p class="qa-a">1パートあたり平均10〜20分程度です。ワークを含めると、週2〜3時間を確保していただくとスムーズに進めていただけます。</p>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">購入後はどうすれば学べますか？</div>
+        <p class="qa-a">ご購入後、すぐにメールでご案内します。会員サイトにアクセスし、その日から学習を開始できます。</p>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">お支払い方法と分割払いについて</div>
+        <p class="qa-a">クレジットカード（一括・分割）、銀行振込に対応しています。</p>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">返金保証はありますか？</div>
+        <p class="qa-a">本講座はコンテンツの性質上、返金保証はございません。ご不明な点は購入前にお気軽にご質問ください。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-section" id="cta">
-  <div style="position:relative">
-    <div class="section-label">Free Consultation</div>
-    <h2 class="section-title" style="max-width:600px;margin:0 auto 16px">
-      まず、話すだけでいい。<br>
-      無料相談を今すぐ申し込む
-    </h2>
-    <p>
-      相談は完全オンライン・60分・完全無料。<br>
-      「何から始めたらいいか分からない」という方こそ、まずはお話しください。
-    </p>
-    <div class="form-card">
-      <div class="form-group">
-        <label>お名前</label>
-        <input type="text" placeholder="山田 太郎">
-      </div>
-      <div class="form-group">
-        <label>メールアドレス</label>
-        <input type="email" placeholder="example@email.com">
-      </div>
-      <div class="form-group">
-        <label>年齢</label>
-        <select>
-          <option value="">選択してください</option>
-          <option>38〜40歳</option>
-          <option>41〜44歳</option>
-          <option>45〜48歳</option>
-          <option>49歳以上</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>特に興味があるテーマ</label>
-        <select>
-          <option value="">選択してください</option>
-          <option>副業・フリーランス</option>
-          <option>投資・資産運用</option>
-          <option>両方知りたい</option>
-        </select>
-      </div>
-      <button class="form-submit">無料で相談を申し込む →</button>
-      <p class="form-note">
-        ※ 個人情報は厳重に管理し、第三者への提供は一切行いません。<br>
-        ※ 翌営業日以内にメールにてご連絡します。
-      </p>
+<!-- ===== BLOCK 13: 追伸 ===== -->
+<div class="ps-section">
+  <div class="container">
+    <div class="section-label">P.S.</div>
+    <h2>最後に、一つだけ<br>伝えさせてください</h2>
+
+    <p class="ps-text">ここまで読んでくださって、ありがとうございます。</p>
+    <p class="ps-text">今回、参加を見送られる方も、もちろんいると思います。</p>
+
+    <div class="highlight">
+      それでも一つだけ——<br>
+      <strong>「上流から設計する」という考え方だけは、持ち帰ってほしい。</strong>
+    </div>
+
+    <p class="ps-text">コンテンツを作る前に、発信を始める前に、まず設計図を一枚作る。それだけで、3ヶ月後の景色はまるで変わります。</p>
+    <p class="ps-text">焦らなくていい。今すぐでなくていい。設計図を持てば、いつでも動き出せる。準備だけは、ここで整えておいてください。</p>
+    <p class="ps-text"><strong>本気でやると決めた日に、また一緒に動き出しましょう。</strong></p>
+    <p class="ps-text" style="color:var(--accent);">その日まで、応援しています。</p>
+    <p class="ps-text">Mas</p>
+
+    <div class="story-block" style="margin-top:40px;">
+      <p style="font-size:14px; color:var(--text-muted);">P.S. 設計図のたたき台さえあれば、商品制作はAIを使って爆速化できます。「設計→制作→自動化」の3ステップで、あなたのコンテンツビジネスは確実に前に進みます。まずは、この一歩から。</p>
+    </div>
+
+    <div class="btn-wrap" style="margin-top:48px;">
+      <a href="#price" class="btn">今すぐ申し込む →</a>
+      <p class="btn-note">49,800円（税込）/ コミュニティ参加権・全特典込み</p>
     </div>
   </div>
-</section>
+</div>
 
-<!-- FOOTER -->
+<!-- ===== FOOTER ===== -->
 <footer>
-  <div class="footer-logo">Money<span>Shift</span></div>
-  <div class="footer-links">
-    <a href="#">プライバシーポリシー</a>
-    <a href="#">利用規約</a>
-    <a href="#">特定商取引法に基づく表記</a>
-    <a href="#">お問い合わせ</a>
+  <div class="container">
+    <p style="margin-bottom:16px;">コンテンツビジネスの「立志」</p>
+    <p style="margin-bottom:16px;">
+      <a href="https://mas-contents-creator.com/">公式サイト</a> ／
+      <a href="#">プライバシーポリシー</a> ／
+      <a href="#">特定商取引法に基づく表記</a> ／
+      <a href="#">お問い合わせ</a>
+    </p>
+    <p>© 2026 Mas. All rights reserved.</p>
   </div>
-  <p class="footer-copy">© 2026 MoneyShift. All rights reserved.</p>
 </footer>
 
 </body>
