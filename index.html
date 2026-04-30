@@ -25,8 +25,93 @@
 
     html { scroll-behavior: smooth; }
 
+    /* ===== 動く背景（未来・宇宙のイメージ） ===== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(ellipse 120% 80% at 50% 120%, #0d1020 0%, #050508 45%, #000 100%);
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.55;
+      mix-blend-mode: screen;
+      will-change: transform;
+    }
+    .ambient-orb--a {
+      width: min(85vw, 520px);
+      height: min(85vw, 520px);
+      background: radial-gradient(circle, rgba(201,168,76,.45) 0%, rgba(201,168,76,.08) 55%, transparent 70%);
+      top: -8%;
+      left: -12%;
+      animation: orbFloatA 22s ease-in-out infinite;
+    }
+    .ambient-orb--b {
+      width: min(95vw, 580px);
+      height: min(95vw, 580px);
+      background: radial-gradient(circle, rgba(100,140,220,.25) 0%, rgba(60,90,160,.08) 50%, transparent 70%);
+      bottom: -15%;
+      right: -18%;
+      animation: orbFloatB 28s ease-in-out infinite;
+    }
+    .ambient-orb--c {
+      width: min(70vw, 420px);
+      height: min(70vw, 420px);
+      background: radial-gradient(circle, rgba(230,200,120,.2) 0%, rgba(201,168,76,.06) 50%, transparent 65%);
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: orbFloatC 18s ease-in-out infinite;
+    }
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(12%, 8%) scale(1.08); }
+      70% { transform: translate(-6%, 14%) scale(0.95); }
+    }
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-10%, -12%) scale(1.12); }
+    }
+    @keyframes orbFloatC {
+      0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      33% { transform: translate(-48%, -52%) scale(1.15) rotate(6deg); }
+      66% { transform: translate(-52%, -48%) scale(0.9) rotate(-4deg); }
+    }
+    .ambient-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 25% 65%, rgba(255,255,255,.35) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 78% 12%, rgba(255,255,255,.5) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 88% 55%, rgba(255,255,255,.3) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 45% 40%, rgba(255,255,255,.25) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 62% 82%, rgba(255,255,255,.4) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 15% 88%, rgba(255,255,255,.28) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 92% 92%, rgba(255,255,255,.32) 50%, transparent 51%);
+      background-size: 100% 100%;
+      animation: starTwinkle 10s ease-in-out infinite alternate;
+      opacity: 0.6;
+    }
+    @keyframes starTwinkle {
+      0% { opacity: 0.35; filter: blur(0.3px); }
+      100% { opacity: 0.75; filter: blur(0); }
+    }
+    .ambient-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 0%, rgba(0,0,0,.55) 100%);
+      pointer-events: none;
+    }
+
     body {
-      background: var(--bg);
+      position: relative;
+      z-index: 1;
+      background: transparent;
       color: var(--text);
       font-family: 'Noto Sans JP', sans-serif;
       font-weight: 400;
@@ -39,19 +124,29 @@
       max-width: 720px;
       margin: 0 auto;
       padding: 0 24px;
+      text-align: center;
     }
 
     section {
+      position: relative;
+      z-index: 1;
       padding: 80px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(42,42,42,.6);
+      background: rgba(10,10,10,.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
 
     /* ===== HEADER / HERO ===== */
     .hero {
-      background: var(--bg);
+      position: relative;
+      z-index: 1;
+      background: rgba(10,10,10,.52);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       padding: 80px 0 60px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(42,42,42,.6);
     }
 
     .hero-label {
@@ -161,33 +256,41 @@
 
     /* ===== FUTURE BOX ===== */
     .future-box {
-      background: var(--bg3);
+      background: rgba(24,24,24,.75);
+      border: 1px solid rgba(201,168,76,.25);
       border-left: 3px solid var(--accent);
       padding: 32px 28px;
-      margin: 32px 0;
+      margin: 32px auto;
+      max-width: 560px;
       font-style: italic;
       font-size: 15px;
       line-height: 2;
       color: #ccc;
+      text-align: center;
     }
 
     /* ===== STORY BLOCK ===== */
     .story-block {
-      background: var(--bg2);
+      background: rgba(17,17,17,.82);
       border: 1px solid var(--border);
       padding: 32px 28px;
-      margin: 32px 0;
+      margin: 32px auto;
+      max-width: 640px;
       border-radius: 2px;
+      text-align: center;
     }
 
     /* ===== HIGHLIGHT LINE ===== */
     .highlight {
       background: rgba(201,168,76,.12);
+      border: 1px solid rgba(201,168,76,.28);
       border-left: 3px solid var(--accent);
-      padding: 16px 20px;
-      margin: 24px 0;
+      padding: 20px 24px;
+      margin: 24px auto;
+      max-width: 640px;
       color: var(--white);
       font-weight: 500;
+      text-align: center;
     }
 
     /* ===== BREAD LIST ===== */
@@ -196,23 +299,27 @@
       display: flex;
       flex-direction: column;
       gap: 0;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .bread-list li {
-      padding: 14px 0;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border);
       font-size: 14px;
       color: var(--text);
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
     }
 
     .bread-list li::before {
       content: '▶';
       color: var(--accent);
       font-size: 10px;
-      margin-top: 5px;
+      margin-top: 0;
       flex-shrink: 0;
     }
 
@@ -220,7 +327,7 @@
       color: var(--white);
       font-weight: 700;
       background: rgba(201,168,76,.08);
-      padding: 16px 12px;
+      padding: 16px 16px;
       border-bottom: none;
       border-top: 1px solid var(--accent);
     }
@@ -233,10 +340,13 @@
     }
 
     .chapter-card {
-      background: var(--bg2);
+      background: rgba(17,17,17,.82);
       border: 1px solid var(--border);
       padding: 28px 24px;
       border-radius: 2px;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .chapter-num {
@@ -275,12 +385,16 @@
     }
 
     .bonus-item {
-      background: var(--bg2);
+      background: rgba(17,17,17,.82);
       border: 1px solid var(--border);
       padding: 24px;
       display: flex;
-      gap: 20px;
-      align-items: flex-start;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     .bonus-num {
@@ -289,7 +403,7 @@
       color: var(--accent);
       line-height: 1;
       flex-shrink: 0;
-      width: 36px;
+      width: auto;
       text-align: center;
     }
 
@@ -321,11 +435,12 @@
 
     /* ===== PRICE ===== */
     .price-box {
-      background: var(--bg3);
+      background: rgba(24,24,24,.85);
       border: 1px solid var(--accent);
       padding: 48px 32px;
       text-align: center;
-      margin: 40px 0;
+      margin: 40px auto;
+      max-width: 560px;
     }
 
     .price-anchor {
@@ -373,6 +488,9 @@
       margin-bottom: 12px;
       display: flex;
       gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      text-align: center;
     }
 
     .qa-q::before {
@@ -384,31 +502,42 @@
     .qa-a {
       font-size: 15px;
       color: var(--text);
-      padding-left: 28px;
-      margin: 0;
+      padding-left: 0;
+      margin: 0 auto;
+      max-width: 560px;
       line-height: 1.9;
+      text-align: center;
     }
 
     /* ===== PS / FOOTER ===== */
     .ps-section {
-      background: var(--bg2);
+      position: relative;
+      z-index: 1;
+      background: rgba(17,17,17,.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       padding: 60px 0;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(42,42,42,.6);
     }
 
     .ps-text {
       font-size: 15px;
       line-height: 2;
       margin-bottom: 20px;
+      text-align: center;
     }
 
     footer {
-      background: #050505;
+      position: relative;
+      z-index: 1;
+      background: rgba(5,5,5,.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       padding: 40px 0;
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(42,42,42,.6);
     }
 
     footer a {
@@ -424,11 +553,12 @@
       grid-template-columns: 1fr 1fr;
       gap: 1px;
       background: var(--border);
-      margin: 32px 0;
+      margin: 32px auto;
+      max-width: 640px;
     }
 
     .binary-col {
-      background: var(--bg2);
+      background: rgba(17,17,17,.85);
       padding: 28px 24px;
       text-align: center;
     }
@@ -448,16 +578,34 @@
 
     .binary-col p { font-size: 14px; margin: 0; line-height: 1.8; }
 
+    /* アニメーション軽減（アクセシビリティ） */
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb--a,
+      .ambient-orb--b,
+      .ambient-orb--c,
+      .ambient-stars {
+        animation: none !important;
+      }
+    }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 600px) {
       section { padding: 60px 0; }
       .hero { padding: 60px 0 40px; }
       .binary { grid-template-columns: 1fr; }
-      .bonus-item { flex-direction: column; gap: 12px; }
+      .bonus-item { flex-direction: column; gap: 16px; }
     }
   </style>
 </head>
 <body>
+
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-orb ambient-orb--a"></div>
+  <div class="ambient-orb ambient-orb--b"></div>
+  <div class="ambient-orb ambient-orb--c"></div>
+  <div class="ambient-stars"></div>
+  <div class="ambient-vignette"></div>
+</div>
 
 <!-- ===== HERO ===== -->
 <div class="hero">
